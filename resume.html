@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>岩言 - AI 产品经理 / Agent 开发简历</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --ink: #182026;
+    --text: #2D3740;
+    --sub: #687582;
+    --line: #D9E0E5;
+    --accent: #0F766E;
+    --accent-soft: #E5F4F1;
+    --paper: #FFFFFF;
+    --bg: #F4F1EA;
+  }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.62;
+    -webkit-font-smoothing: antialiased;
+  }
+  .page {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 24px auto;
+    padding: 22mm 20mm;
+    background: var(--paper);
+    box-shadow: 0 18px 60px rgba(24, 32, 38, 0.12);
+  }
+  .header {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 20px;
+    padding-bottom: 18px;
+    border-bottom: 2px solid var(--ink);
+  }
+  h1 {
+    color: var(--ink);
+    font-size: 34px;
+    line-height: 1;
+    letter-spacing: 0;
+    margin-bottom: 10px;
+  }
+  .target {
+    color: var(--accent);
+    font-size: 17px;
+    font-weight: 800;
+  }
+  .summary {
+    max-width: 540px;
+    margin-top: 12px;
+    color: var(--sub);
+    font-size: 13.5px;
+  }
+  .contact {
+    text-align: right;
+    color: var(--sub);
+    font-size: 13px;
+    line-height: 1.85;
+    white-space: nowrap;
+  }
+  .contact strong { color: var(--ink); }
+  .section { margin-top: 18px; }
+  .section-title {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--ink);
+    font-size: 16px;
+    font-weight: 900;
+    margin-bottom: 10px;
+  }
+  .section-title::before {
+    content: "";
+    width: 22px;
+    height: 3px;
+    border-radius: 99px;
+    background: var(--accent);
+  }
+  .highlights {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px 12px;
+  }
+  .highlight {
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: #FBFCFC;
+    font-size: 13px;
+  }
+  .highlight strong {
+    display: block;
+    color: var(--ink);
+    font-size: 13.5px;
+    margin-bottom: 3px;
+  }
+  .item { margin-bottom: 14px; }
+  .item-head {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    align-items: baseline;
+    margin-bottom: 5px;
+  }
+  .item-title {
+    color: var(--ink);
+    font-size: 15px;
+    font-weight: 850;
+  }
+  .item-meta {
+    color: var(--sub);
+    font-size: 12.5px;
+    white-space: nowrap;
+  }
+  .item-sub {
+    color: var(--accent);
+    font-size: 13px;
+    font-weight: 750;
+    margin-bottom: 5px;
+  }
+  ul {
+    padding-left: 18px;
+    color: var(--text);
+    font-size: 13px;
+  }
+  li { margin-bottom: 4px; }
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+  }
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    color: var(--accent);
+    background: var(--accent-soft);
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .skills {
+    display: grid;
+    grid-template-columns: 88px 1fr;
+    gap: 8px 12px;
+    font-size: 13px;
+  }
+  .skill-label {
+    color: var(--ink);
+    font-weight: 850;
+  }
+  .skill-content {
+    color: var(--text);
+  }
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+  }
+  .education {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    font-size: 13px;
+  }
+  .education strong { color: var(--ink); font-size: 14px; }
+  .note {
+    color: var(--sub);
+    font-size: 12.5px;
+  }
+  .site-link {
+    position: fixed;
+    top: 18px;
+    left: 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 36px;
+    padding: 7px 12px;
+    border-radius: 999px;
+    background: var(--ink);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 800;
+    text-decoration: none;
+    box-shadow: 0 10px 24px rgba(24, 32, 38, 0.18);
+  }
+  @media print {
+    body { background: #fff; }
+    .site-link { display: none; }
+    .page {
+      width: auto;
+      min-height: auto;
+      margin: 0;
+      padding: 16mm 17mm;
+      box-shadow: none;
+    }
+    .section { break-inside: avoid; }
+  }
+  @media (max-width: 760px) {
+    .page {
+      width: auto;
+      min-height: auto;
+      margin: 0;
+      padding: 28px 20px;
+    }
+    .header, .two-col, .highlights { grid-template-columns: 1fr; }
+    .contact { text-align: left; white-space: normal; }
+    .item-head, .education { display: block; }
+    .item-meta { margin-top: 2px; }
+    .skills { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<a class="site-link" href="index.html">返回主页</a>
+<main class="page">
+  <header class="header">
+    <div>
+      <h1>岩言</h1>
+      <div class="target">求职方向：AI 产品经理 / Agent 产品 / AI 应用开发</div>
+      <p class="summary">1999 年生，安徽霍邱人。具备销售、运营、内容创作与 AI 应用开发的复合经历，能从真实业务痛点出发，完成需求拆解、Agent 设计、提示词设计、API 对接、Web 部署和产品迭代。</p>
+    </div>
+    <div class="contact">
+      <div><strong>微信：</strong>AGI-GOING</div>
+      <div><strong>目标城市：</strong>杭州</div>
+      <div><strong>方向：</strong>AI 行业 · 产品 / Agent</div>
+      <div><strong>身份：</strong>AI 产品构建者</div>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="section-title">个人优势</div>
+    <div class="highlights">
+      <div class="highlight"><strong>业务视角做 AI</strong>有销售、运营和内容创作经历，能识别真实用户需求，而不是只做技术演示。</div>
+      <div class="highlight"><strong>完整产品交付</strong>独立完成从需求定义、系统提示词、API 设计到 Web 部署的 AI 产品闭环。</div>
+      <div class="highlight"><strong>能和工程协作</strong>亲手实现 Function Calling、RAG、多模型路由、多模态调用，理解技术边界。</div>
+      <div class="highlight"><strong>学习与执行速度快</strong>从零学习 Python，到独立交付 Flask + Gemini 多模型 Web 应用。</div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-title">项目经历</div>
+    <div class="item">
+      <div class="item-head">
+        <div class="item-title">健身教练 AI Agent</div>
+        <div class="item-meta">已上线 · 独立设计与开发</div>
+      </div>
+      <div class="item-sub">面向健身教练的智能助手，帮助教练提升会员评估、饮食建议、体态分析和训练总结效率。</div>
+      <ul>
+        <li>设计四大核心模块：会员评估（20 题 3 阶段问卷）、饮食方案生成、体态分析（Gemini Vision）、训练总结报告。</li>
+        <li>实现多模型智能路由：Gemini 优先，额度不足时自动降级到 DeepSeek，提升服务稳定性。</li>
+        <li>完成产品设计链路：需求文档、系统提示词、6 个 RESTful API、移动端 Web 页面与部署。</li>
+        <li>采用工厂模式封装 LLM 客户端，拆分业务模块，并设计统一数据存储层，降低后续扩展成本。</li>
+      </ul>
+      <div class="tags">
+        <span class="tag">Python</span>
+        <span class="tag">Flask</span>
+        <span class="tag">Gemini API</span>
+        <span class="tag">DeepSeek</span>
+        <span class="tag">Function Calling</span>
+        <span class="tag">RAG</span>
+        <span class="tag">多模态</span>
+        <span class="tag">RESTful API</span>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="item-head">
+        <div class="item-title">小红书营销内容 Agent</div>
+        <div class="item-meta">开发中 · Agent 产品方向</div>
+      </div>
+      <div class="item-sub">面向实体店铺和个人品牌的内容生产工具，目标是提升选题、文案和排版效率。</div>
+      <ul>
+        <li>基于实体店运营经历拆解内容营销链路，围绕选题、卖点表达、转化路径设计 Agent 工作流。</li>
+        <li>计划实现从选题生成、文案生成到内容排版的一站式生产流程，减少重复性内容劳动。</li>
+      </ul>
+      <div class="tags">
+        <span class="tag">Agent</span>
+        <span class="tag">内容生成</span>
+        <span class="tag">营销自动化</span>
+        <span class="tag">工作流设计</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-title">技术与产品能力</div>
+    <div class="skills">
+      <div class="skill-label">Agent 开发</div>
+      <div class="skill-content">API 对接（Gemini / OpenAI 兼容）、多轮对话、系统提示词设计、Function Calling、RAG 检索增强、多模型路由与降级、多工具编排、多模态 Vision。</div>
+      <div class="skill-label">开发技术</div>
+      <div class="skill-content">Python、Flask、RESTful API、HTML / CSS / JavaScript、Git。</div>
+      <div class="skill-label">AI 工具链</div>
+      <div class="skill-content">Claude Code、Coze、n8n 工作流、AIGC 生图/生视频、Obsidian 知识库。</div>
+      <div class="skill-label">产品能力</div>
+      <div class="skill-content">需求定义与拆解、产品设计文档、用户调研、转化漏斗分析、跨部门沟通。</div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-title">工作经历</div>
+    <div class="item">
+      <div class="item-head">
+        <div class="item-title">教育公司 · 运营（招生转化）</div>
+        <div class="item-meta">2025.04 - 至今 · 安徽</div>
+      </div>
+      <ul>
+        <li>负责招生转化全流程，理解用户咨询、信任建立、转化推进与运营提效的关键节点。</li>
+        <li>深度使用 Chatbot 产品、Coze、n8n 工作流和 AIGC 工具，将 AI 融入日常运营流程。</li>
+        <li>期间系统学习 Python 与 Agent 开发，独立完成两个 AI 项目，将业务经验转化为 AI 产品能力。</li>
+      </ul>
+    </div>
+    <div class="item">
+      <div class="item-head">
+        <div class="item-title">自由职业 · 实体店运营 / 内容创作</div>
+        <div class="item-meta">2024 · 安徽</div>
+      </div>
+      <ul>
+        <li>协助朋友运营实体店铺，负责线上内容创作与营销推广，积累本地生活与实体门店内容转化经验。</li>
+        <li>开始使用 ChatGPT 等 AI 工具辅助内容生产，形成对 AI 提效内容工作的早期实践。</li>
+      </ul>
+    </div>
+    <div class="item">
+      <div class="item-head">
+        <div class="item-title">上海蓝昊电气江苏有限公司 · 销售总经理助理（大客户方向）</div>
+        <div class="item-meta">2022 - 2024</div>
+      </div>
+      <ul>
+        <li>负责大客户销售维护与日常运营管理，锻炼客户需求理解、商务沟通和跨部门协调能力。</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section two-col">
+    <div>
+      <div class="section-title">教育背景</div>
+      <div class="education">
+        <div>
+          <strong>合肥师范学院</strong>
+          <div class="note">化学与化学工艺专业</div>
+        </div>
+        <div class="note">2022 年毕业</div>
+      </div>
+    </div>
+    <div>
+      <div class="section-title">职业定位</div>
+      <p class="note">希望在杭州 AI 行业长期发展，聚焦 AI 产品经理、Agent 产品设计、AI 应用落地等方向。核心价值是把 AI 能力翻译成真实业务价值，做出真正有人用的产品。</p>
+    </div>
+  </section>
+</main>
+</body>
+</html>
